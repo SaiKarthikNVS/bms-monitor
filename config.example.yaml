@@ -1,0 +1,47 @@
+# Copy to config.yaml and edit.
+
+# Seat-unblock watch (primary): reload the chosen shows' seat layouts and alert when at least
+# unblock_min_seats seats that were not bookable become bookable. Polls slowly until
+# fast_window_hours before the nearest show (theatres release blocked rows ~4h out), then fast.
+unblock_interval_seconds: 30     # fast mode
+slow_interval_seconds: 300       # slow mode
+fast_window_hours: 4
+unblock_min_seats: 4
+
+# New-shows watch (secondary): how often each theatre's page is re-read.
+poll_interval_minutes: 15
+
+# Browsers launched by automation get 403s from BookMyShow's seat API (Cloudflare flags them), so the
+# monitor attaches to a Chrome you start yourself:  ./start-chrome.sh   (keep that window open)
+cdp_url: http://localhost:9222
+# Fallback when cdp_url is null: launch a browser (works for listing showtimes, not for seat layouts)
+headless: false
+browser_channel: chrome
+state_db: state.sqlite3        # new-shows mode: shows already seen
+dump_dir: dumps                # raw HTML/JSON saved here when parsing finds nothing (for calibration)
+
+notifiers:
+  console: true
+  telegram:
+    enabled: true
+    bot_token: ""              # from @BotFather
+    chat_id: ""                # your chat id (message the bot, then GET /getUpdates)
+    extra_chat_ids: []         # more people who get the alerts (each must /start the bot first)
+
+theatres:
+  - name: "Prasads Multiplex"
+    # The cinema's page on BookMyShow. Find it via https://in.bookmyshow.com/<city>/cinemas and copy
+    # the link. A trailing /YYYYMMDD date is fine — it is stripped.
+    url: "https://in.bookmyshow.com/cinemas/HYD/prasads-multiplex-hyderabad/buytickets/PRHN"
+    days_ahead: 2              # dates offered in the menu / scanned in new-shows mode (0 = today only)
+    movies: []                 # new-shows mode: [] = every movie, else substrings e.g. ["Pushpa"]
+    ticket_quantity: 2         # picked in the "How many seats?" dialog
+
+  # - name: "AMB Cinemas"
+  #   url: "https://in.bookmyshow.com/cinemas/HYD/<slug>/buytickets/<CODE>"
+
+  - name: "Allu Cinemas"
+    url: "https://in.bookmyshow.com/cinemas/HYD/allu-cinemas-kokapet/buytickets/ALUC"
+    days_ahead: 2
+    movies: []
+    ticket_quantity: 2

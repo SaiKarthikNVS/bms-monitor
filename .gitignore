@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+# your bot token, chat ids and theatres
+config.yaml
+# local state and raw page dumps (may hold screenshots of your browser)
+state.sqlite3*
+dumps/
+.idea/
+.vscode/
+.DS_Store
