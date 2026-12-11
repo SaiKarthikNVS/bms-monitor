@@ -117,6 +117,7 @@ assert parse_date("18 Dec", t) == date(2026, 12, 18)
 assert parse_date("18/12", t) == parse_date("18-12", t) == parse_date("2026-12-18", t) == date(2026, 12, 18)
 assert parse_date("2 Jan", t) == date(2027, 1, 2)      # passed this year -> next year
 assert parse_date("5 dec", t) == t and parse_date("tomorrow", t) is None
+assert parse_date("29 Feb", date(2027, 3, 1)) == date(2028, 2, 29)
 print("date parsing OK")
 
 # --- a date with no shows redirects elsewhere: those shows must not be stamped with our date ----

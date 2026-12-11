@@ -56,15 +56,18 @@ def parse_date(text, today=None):
             except ValueError:
                 pass
         return None
-    for fmt in ("%Y-%m-%d", "%d %b", "%d %B", "%d/%m", "%d-%m"):
-        try:
-            d = datetime.strptime(text, fmt).date()
-        except ValueError:
-            continue
-        if fmt == "%Y-%m-%d":
-            return d
-        d = d.replace(year=today.year)
-        return d if d >= today else d.replace(year=today.year + 1)
+    try:
+        return datetime.strptime(text, "%Y-%m-%d").date()
+    except ValueError:
+        pass
+    for fmt in ("%d %b", "%d %B", "%d/%m", "%d-%m"):
+        for year in (today.year, today.year + 1):
+            try:  # parse with a year: newer Pythons reject day-of-month formats without one
+                d = datetime.strptime(f"{text} {year}", f"{fmt} %Y").date()
+            except ValueError:
+                continue
+            if d >= today:
+                return d
     return None
 
 
